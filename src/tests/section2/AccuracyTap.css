@@ -1,0 +1,128 @@
+.at-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* ── Tap counter ─────────────────────────────────────────────── */
+.at-counter {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: .15rem;
+}
+
+.at-counter-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.at-counter-sep,
+.at-counter-total {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.at-counter-hit {
+  font-size: .85rem;
+  color: var(--success);
+}
+
+/* ── Play area ───────────────────────────────────────────────── */
+.at-area {
+  position: relative;
+  width: 100%;
+  /* Fixed height so the circle doesn't jump around */
+  height: 300px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: crosshair;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Target circle ───────────────────────────────────────────── */
+.at-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  border: 3px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Must be non-interactive — pointer events handled on .at-area */
+  pointer-events: none;
+  transition: background .3s, border-color .3s;
+  flex-shrink: 0;
+}
+
+.at-circle--done {
+  background: #dcfce7;
+  border-color: var(--success);
+}
+
+.at-circle-label {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.at-circle--done .at-circle-label {
+  color: var(--success);
+}
+
+/* ── Tap dots ────────────────────────────────────────────────── */
+.at-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: atDotIn .15s ease-out both;
+}
+
+@keyframes atDotIn {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.at-dot--in {
+  background: var(--success);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(22,163,74,.5);
+}
+
+.at-dot--out {
+  background: var(--danger);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(220,38,38,.4);
+  opacity: .6;
+}
+
+/* ── Hints / done message ────────────────────────────────────── */
+.at-hint {
+  font-size: .9rem;
+  color: var(--text-muted) !important;
+  text-align: center;
+  margin: 0 !important;
+}
+
+.at-done-msg {
+  font-size: .95rem;
+  color: var(--text-secondary) !important;
+  text-align: center;
+  margin: 0 !important;
+}

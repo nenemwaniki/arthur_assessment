@@ -1,0 +1,133 @@
+.st-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.st-part-label {
+  text-align: center;
+}
+
+.st-direction {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  margin: .2rem 0 0 !important;
+}
+
+/* ── Horizontal scroll strip ────────────────────────────────── */
+.st-hscroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: .75rem 1rem;
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--border);
+}
+
+.st-hscroll::-webkit-scrollbar {
+  height: 6px;
+}
+.st-hscroll::-webkit-scrollbar-track { background: var(--border); border-radius: 3px; }
+.st-hscroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+.st-hrow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  white-space: nowrap;
+  /* Extra right padding so the target emoji has breathing room */
+  padding-right: 1rem;
+}
+
+/* ── Vertical scroll strip ──────────────────────────────────── */
+.st-vscroll {
+  width: 100%;
+  max-width: 200px;
+  height: 260px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: .75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--border);
+}
+
+.st-vscroll::-webkit-scrollbar {
+  width: 6px;
+}
+.st-vscroll::-webkit-scrollbar-track { background: var(--border); border-radius: 3px; }
+.st-vscroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ── Items and target ───────────────────────────────────────── */
+.st-item {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.st-target {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  animation: stTargetPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes stTargetPulse {
+  0%, 100% { transform: scale(1);    opacity: 1;   }
+  50%       { transform: scale(1.15); opacity: .85; }
+}
+
+/* ── Hint ───────────────────────────────────────────────────── */
+.st-hint {
+  font-size: .88rem;
+  color: var(--text-muted) !important;
+  text-align: center;
+  margin: 0 !important;
+  max-width: 300px;
+}
+
+/* ── Between-parts transition ───────────────────────────────── */
+.st-transition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.st-transition-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.st-transition-msg {
+  font-size: 1.1rem;
+  color: var(--text-primary) !important;
+  margin: 0 !important;
+}

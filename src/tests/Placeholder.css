@@ -1,0 +1,48 @@
+.ph-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  width: 100%;
+}
+
+.ph-card--done {
+  border-style: solid;
+  border-color: var(--success);
+  background: #f0fdf4;
+}
+
+.ph-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.ph-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  margin: 0 !important;
+}
+
+.ph-sub {
+  font-size: .88rem;
+  color: var(--text-muted) !important;
+  max-width: 320px;
+  margin: 0 !important;
+}
+
+.ph-done-text {
+  color: var(--success) !important;
+  font-size: .95rem;
+  margin: 0 !important;
+}
+
+.ph-btn {
+  margin-top: .5rem;
+  min-width: 220px;
+}

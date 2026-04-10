@@ -1,0 +1,286 @@
+/* ── Progress wrap (top of every test screen) ───────────────────── */
+.ts-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: .75rem 1.5rem .5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.ts-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.ts-progress-track {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.ts-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width .5s ease;
+}
+
+.ts-progress-label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+/* ── Instruction screen ─────────────────────────────────────────── */
+.ts-instruction-card {
+  max-width: 480px;
+  gap: 1.5rem !important;
+  /* breathing room below the fixed progress bar */
+  margin-top: 4rem;
+}
+
+.ts-instruction-emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.ts-instruction-text {
+  font-size: 1.25rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ts-instruction-hint {
+  font-size: .88rem;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .6rem 1rem;
+}
+
+.ts-ready-btn {
+  font-size: 1.1rem !important;
+}
+
+/* ── Active test screen ─────────────────────────────────────────── */
+.ts-active-screen {
+  justify-content: flex-start !important;
+  padding-top: 0 !important;
+}
+
+.ts-active-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  padding: 5rem 1.5rem 2rem;
+  gap: 0;
+}
+
+.ts-header {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.ts-title {
+  margin-top: .25rem;
+}
+
+.ts-content {
+  width: 100%;
+}
+
+/* Nudge shown after test component fires onComplete */
+.ts-done-nudge {
+  width: 100%;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  border-radius: var(--radius);
+  font-size: .9rem;
+  text-align: center;
+}
+
+/* ── Nav bar ────────────────────────────────────────────────────── */
+.ts-nav {
+  display: flex;
+  gap: .75rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.ts-nav-btn {
+  flex: 1;
+  font-size: .95rem !important;
+  height: 60px !important;
+}
+
+.ts-next-btn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(79,70,229,.25);
+}
+.ts-next-btn:not(:disabled):hover {
+  background: var(--accent-dark);
+}
+/* Disabled state overrides the btn-primary hover */
+.ts-next-btn:disabled {
+  background: var(--border);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+/* ── Feedback card ──────────────────────────────────────────────── */
+.ts-feedback {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ts-feedback--success { border-left: 5px solid var(--success); }
+.ts-feedback--partial { border-left: 5px solid var(--warning); }
+.ts-feedback--fail    { border-left: 5px solid var(--danger);  }
+.ts-feedback--skip    { border-left: 5px solid var(--text-muted); }
+
+.ts-feedback-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.ts-feedback-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: .1rem;
+}
+
+.ts-feedback-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ts-feedback-heading {
+  font-size: 1.2rem;
+  margin-bottom: .2rem;
+}
+
+.ts-feedback-message {
+  font-size: .95rem;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+}
+
+.ts-feedback-note {
+  font-size: .85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: .5rem .75rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+  margin: 0;
+}
+
+/* ── Score badge (in feedback top-right) ────────────────────────── */
+.ts-score-badge {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.ts-score-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.ts-score-denom {
+  font-size: .65rem;
+  font-weight: 600;
+  opacity: .7;
+  margin-top: 1px;
+}
+
+/* ── Score bar ──────────────────────────────────────────────────── */
+.ts-score-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.ts-score-bar-track {
+  flex: 1;
+  height: 10px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.ts-score-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .6s ease .1s;
+}
+
+.ts-score-bar--success { background: var(--success); }
+.ts-score-bar--partial { background: var(--warning); }
+.ts-score-bar--fail    { background: var(--danger);  }
+.ts-score-bar--skip    { background: var(--text-muted); }
+
+.ts-score-bar-label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 6.5rem;
+  text-align: right;
+}
+
+/* ── Feedback actions ───────────────────────────────────────────── */
+.ts-feedback-actions {
+  display: flex;
+  gap: .75rem;
+}
+
+.ts-feedback-retry {
+  flex: 0 0 auto;
+  padding: 0 1.25rem !important;
+}
+
+.ts-feedback-next {
+  flex: 1;
+}
+
+/* ── Print overrides ────────────────────────────────────────────── */
+@media print {
+  .ts-progress-container,
+  .ts-nav,
+  .ts-done-nudge,
+  .ts-feedback-actions,
+  .ts-instruction-hint { display: none !important; }
+
+  .ts-active-inner { padding-top: 1rem; }
+}

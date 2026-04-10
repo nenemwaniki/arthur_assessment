@@ -1,0 +1,109 @@
+.lp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: .5rem 0;
+  width: 100%;
+}
+
+.lp-sub {
+  font-size: .95rem;
+  color: var(--text-secondary) !important;
+  text-align: center;
+  max-width: 280px;
+  margin: 0 !important;
+  min-height: 1.5em; /* prevent layout shift */
+}
+
+/* ── Ring + button wrapper ──────────────────────────────────── */
+.lp-ring-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Center button ───────────────────────────────────────────── */
+.lp-btn {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: none;
+  font-family: var(--font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background .2s, transform .1s, box-shadow .2s;
+  /* Default (idle) state */
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  border: 3px solid var(--border);
+}
+
+.lp-btn:active,
+.lp-btn--holding {
+  transform: scale(.96);
+}
+
+.lp-btn--holding {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  box-shadow: 0 4px 20px rgba(79,70,229,.25);
+}
+
+.lp-btn--success {
+  background: #dcfce7;
+  border-color: var(--success);
+  color: var(--success);
+  box-shadow: 0 4px 20px rgba(22,163,74,.3);
+  animation: lpSuccess .5s ease-out;
+  cursor: default;
+  font-size: 2.2rem;
+}
+
+@keyframes lpSuccess {
+  0%   { transform: scale(.9); }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.lp-btn:disabled {
+  opacity: 1; /* override global disabled opacity — success state should remain vivid */
+  transform: none;
+}
+
+/* ── Attempt dots ────────────────────────────────────────────── */
+.lp-attempts {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.lp-attempt-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.lp-attempt-lbl {
+  font-size: .8rem;
+  color: var(--text-muted);
+}
