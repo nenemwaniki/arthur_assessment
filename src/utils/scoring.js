@@ -115,3 +115,38 @@ export function scoreAudioWait(rounds) {
   });
   return Math.min(10, total);
 }
+
+// ── New Section 2 tests ───────────────────────────────────────────────────────
+
+// Test 2.5 — Different Size Buttons
+// correctTaps (out of 4), misses (total mis-taps on background)
+export function scoreDiffSizeButtons(correctTaps, misses = 0) {
+  const base = Math.round((correctTaps / 4) * 10);
+  const penalty = Math.min(2, Math.floor(misses / 3)); // -1 per 3 misses, max -2
+  return Math.max(0, base - penalty);
+}
+
+// Test 2.6 — Double Tap
+// successfulRounds (out of 5)
+export function scoreDoubleTap(successfulRounds) {
+  return Math.round((successfulRounds / 5) * 10);
+}
+
+// Test 2.7 — Scroll and Find
+// { completed, timeMs }
+export function scoreScrollFind({ completed, timeMs }) {
+  if (!completed) return 2;
+  if (timeMs <= 10000) return 10;
+  if (timeMs <= 20000) return 8;
+  if (timeMs <= 40000) return 6;
+  return 5;
+}
+
+// Test 2.8 — Drag and Drop
+// correctPlacements (out of 3)
+export function scoreDragDrop(correctPlacements) {
+  if (correctPlacements >= 3) return 10;
+  if (correctPlacements === 2) return 7;
+  if (correctPlacements === 1) return 3;
+  return 0;
+}

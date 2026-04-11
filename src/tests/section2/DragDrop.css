@@ -1,0 +1,140 @@
+.dd-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  position: relative;
+  /* Prevent page scroll while dragging */
+  touch-action: none;
+}
+
+/* ── Source items ─────────────────────────────────────── */
+.dd-sources {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+}
+
+.dd-source {
+  width: 80px;
+  height: 80px;
+  font-size: 2.5rem;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s, background .15s, opacity .15s;
+}
+
+.dd-source:active,
+.dd-source--dragging {
+  cursor: grabbing;
+  opacity: 0.35;
+  border-color: var(--accent);
+}
+
+.dd-source--placed {
+  background: #f1f5f9;
+  border-color: var(--success);
+  cursor: grab;
+}
+
+.dd-placed-check {
+  font-size: 1.6rem;
+  color: var(--success);
+}
+
+/* ── Arrow hint ───────────────────────────────────────── */
+.dd-arrow {
+  font-size: .8rem;
+  color: var(--text-muted);
+  letter-spacing: .03em;
+}
+
+/* ── Drop zones ───────────────────────────────────────── */
+.dd-zones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dd-zone {
+  width: 90px;
+  min-height: 110px;
+  border: 3px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .75rem .5rem;
+  transition: border-color .2s, background .2s;
+  user-select: none;
+}
+
+.dd-zone--empty {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.dd-zone--correct {
+  border-color: var(--success);
+  background: #dcfce7;
+  border-style: solid;
+}
+
+.dd-zone--wrong {
+  border-color: var(--danger);
+  background: #fee2e2;
+  border-style: solid;
+}
+
+.dd-zone-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.dd-zone--correct .dd-zone-emoji,
+.dd-zone--wrong   .dd-zone-emoji {
+  color: var(--text-primary);
+}
+
+.dd-zone-label {
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ── Ghost ────────────────────────────────────────────── */
+.dd-ghost {
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  font-size: 2.5rem;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: var(--shadow-lg);
+  opacity: 0.88;
+  transform: scale(1.08);
+}

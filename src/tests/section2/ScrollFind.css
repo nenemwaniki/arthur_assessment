@@ -1,0 +1,100 @@
+.sf-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* ── Target display ─────────────────────────────────────── */
+.sf-target-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--accent-light);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .75rem 1.5rem;
+}
+
+.sf-label {
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-dark) !important;
+  margin: 0 !important;
+}
+
+.sf-target-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.sf-hint {
+  font-size: .9rem;
+  color: var(--text-muted) !important;
+  text-align: center;
+  margin: 0 !important;
+}
+
+/* ── Scrollable row ─────────────────────────────────────── */
+.sf-scroll-container {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  padding: .75rem .5rem;
+  /* Smooth momentum scroll on iOS */
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  touch-action: pan-x;
+}
+
+.sf-scroll-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+.sf-scroll-container::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.sf-emoji-btn {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  transition: border-color .15s, background .15s, transform .1s;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sf-emoji-btn:active {
+  transform: scale(.92);
+}
+
+/* Don't visually distinguish the target — that would give it away */
+/* .sf-emoji-btn--target can be used for post-find highlight if needed */
+
+/* ── Done state ─────────────────────────────────────────── */
+.sf-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .75rem;
+}

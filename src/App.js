@@ -5,10 +5,15 @@ import SectionHeader from './components/SectionHeader';
 import TestShell     from './components/TestShell';
 import Report        from './components/Report';
 
-import ReactionTap from './tests/section2/ReactionTap';
-import AccuracyTap from './tests/section2/AccuracyTap';
-import ScrollTest  from './tests/section2/ScrollTest';
-import LongPress   from './tests/section2/LongPress';
+import ReactionTap     from './tests/section2/ReactionTap';
+import AccuracyTap     from './tests/section2/AccuracyTap';
+import ScrollTest      from './tests/section2/ScrollTest';
+import LongPress       from './tests/section2/LongPress';
+import DiffSizeButtons from './tests/section2/DiffSizeButtons';
+import DoubleTap       from './tests/section2/DoubleTap';
+import ScrollFind      from './tests/section2/ScrollFind';
+import DragDrop        from './tests/section2/DragDrop';
+
 import ImageRecall from './tests/section3/ImageRecall';
 import SymbolMatch from './tests/section3/SymbolMatch';
 import Preference2 from './tests/section3/Preference2';
@@ -19,6 +24,7 @@ import AudioWait   from './tests/section3/AudioWait';
 
 // ── Test registry ─────────────────────────────────────────────────────────────
 const TEST_REGISTRY = [
+  // Section 2 — Fine Motor (8 tests)
   {
     section: 2, index: 1, key: 't1',
     label:       'Reaction Tap',
@@ -47,6 +53,36 @@ const TEST_REGISTRY = [
     emoji:       '👇',
     Component:   LongPress,
   },
+  {
+    section: 2, index: 5, key: 't5',
+    label:       'Button Sizes',
+    instruction: 'Tap each button once — they are different sizes.',
+    emoji:       '🔲',
+    Component:   DiffSizeButtons,
+  },
+  {
+    section: 2, index: 6, key: 't6',
+    label:       'Double Tap',
+    instruction: 'When the button appears, tap it twice quickly.',
+    emoji:       '👆',
+    Component:   DoubleTap,
+  },
+  {
+    section: 2, index: 7, key: 't7',
+    label:       'Scroll & Find',
+    instruction: 'Scroll right to find the matching emoji, then tap it.',
+    emoji:       '🔍',
+    Component:   ScrollFind,
+  },
+  {
+    section: 2, index: 8, key: 't8',
+    label:       'Drag & Drop',
+    instruction: 'Drag each emoji to its matching box.',
+    emoji:       '✋',
+    Component:   DragDrop,
+  },
+
+  // Section 3 — Cognitive Skills (7 tests)
   {
     section: 3, index: 1, key: 't1',
     label:       'Image Recall',
@@ -102,8 +138,9 @@ const TEST_REGISTRY = [
 const sectionKey      = s => s === 2 ? 'section2' : 'section3';
 const testKey         = i => `t${i}`;
 const testId          = (s, t) => `s${s}t${t}`;
-const maxTests        = s => s === 2 ? 4 : 7;
+const maxTests        = s => s === 2 ? 8 : 7;
 const getTestMeta     = (s, i) => TEST_REGISTRY.find(t => t.section === s && t.index === i);
+const TOTAL_TESTS     = 15;
 
 // ── Initial state ─────────────────────────────────────────────────────────────
 function makeInitialState() {
@@ -116,11 +153,11 @@ function makeInitialState() {
     lastResult: null,          // { score, status, note, label } — held for feedback card
 
     scores: {
-      section2: { t1: null, t2: null, t3: null, t4: null },
+      section2: { t1: null, t2: null, t3: null, t4: null, t5: null, t6: null, t7: null, t8: null },
       section3: { t1: null, t2: null, t3: null, t4: null, t5: null, t6: null, t7: null },
     },
     notes: {
-      section2: { t1: '', t2: '', t3: '', t4: '' },
+      section2: { t1: '', t2: '', t3: '', t4: '', t5: '', t6: '', t7: '', t8: '' },
       section3: { t1: '', t2: '', t3: '', t4: '', t5: '', t6: '', t7: '' },
     },
     skipped:   [],
@@ -208,7 +245,7 @@ export default function App() {
     });
   }, []);
 
-  // ── Derived ──────────────────────────────────────────────────────────────
+  // ── Derived ──────────────────────────────────────────────────────────
   const {
     screen, currentSection, currentTest, retryCount,
     scores, notes, skipped, lastResult, startTime, endTime,
@@ -217,10 +254,10 @@ export default function App() {
   const s2done = Object.values(scores.section2).filter(v => v !== null).length;
   const s3done = Object.values(scores.section3).filter(v => v !== null).length;
 
-  const overallIndex = currentSection === 2 ? currentTest : 4 + currentTest;
+  const overallIndex = currentSection === 2 ? currentTest : 8 + currentTest;
   const progressPct  = screen === 'report' ? 100
                      : screen === 'intro'  ? 0
-                     : Math.round(((s2done + s3done) / 11) * 100);
+                     : Math.round(((s2done + s3done) / TOTAL_TESTS) * 100);
 
   const testMeta = getTestMeta(currentSection, currentTest);
 
@@ -247,7 +284,7 @@ export default function App() {
           instruction={testMeta.instruction}
           emoji={testMeta.emoji}
           overallIndex={overallIndex}
-          totalTests={11}
+          totalTests={TOTAL_TESTS}
           progressPct={progressPct}
           lastResult={lastResult}
           TestComponent={testMeta.Component}
